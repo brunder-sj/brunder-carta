@@ -235,7 +235,7 @@ html.has-inset .nav-logo{ display:none }
 .banner::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgba(10,26,19,.82) 0,transparent 55%) }
 .banner span{ position:absolute; left:16px; bottom:12px; font:700 0.9375rem/1 var(--disp); letter-spacing:.18em; text-transform:uppercase; color:var(--gold-2) }
 .list{ display:block }
-.row{ position:relative; display:grid; grid-template-columns:1fr auto; gap:4px 16px; align-items:start; padding:15px 12px; margin:0 -12px; border-radius:14px; transition:background .2s, transform .12s ease-out }
+.row{ position:relative; display:grid; grid-template-columns:1fr auto; gap:4px 16px; align-items:start; align-content:start; padding:15px 12px; margin:0 -12px; border-radius:14px; transition:background .2s, transform .12s ease-out }
 .row::after{ content:""; position:absolute; left:12px; right:12px; bottom:0; height:1px; background:var(--line) }
 .row:last-child::after{ display:none }
 .row.tap{ cursor:pointer }
@@ -404,12 +404,24 @@ body.searching .fam{ display:block }
 .ausp img.brahma{ height:22px }
 .hero-in .ausp{ align-self:center }
 .foot-in .ausp{ margin-top:26px }
-/* Símbolo de comida vegetariana (hoja) */
-.veg{ display:inline-grid; place-items:center; flex:none; width:22px; height:22px; border-radius:50%; background:#2f8f55; vertical-align:middle; box-shadow:inset 0 0 0 1px rgba(255,255,255,.28) }
-.veg svg{ width:14px; height:14px; display:block; fill:#fff; stroke:none; margin:0 }
-.veg svg path.n{ fill:none; stroke:#2f8f55; stroke-width:1.7; stroke-linecap:round }
-.row-n .veg{ align-self:center }
-.veg-key{ display:flex; align-items:center; gap:8px; margin:14px 0 6px; font-size:.8125rem; color:var(--mut) }
+/* Logo vegetariano junto al nombre */
+img.veg{ position:static !important; inset:auto !important; display:inline-block !important; width:17px !important; height:17px !important; min-width:0; margin:0; padding:0; object-fit:contain !important; vertical-align:-2px; transform:none !important; filter:none !important; opacity:1 !important; z-index:auto !important; border-radius:0; box-shadow:none; background:none; flex:none }
+.row-n img.veg{ align-self:center }
+.veg-key{ display:flex; align-items:center; gap:6px; margin:14px 0 6px; font-size:.75rem; color:var(--mut) }
+.veg-key img.veg{ width:14px !important; height:14px !important }
+/* Mejoras 29/11/2026: detalle en tarjetas, medidas separadas, bodegas, gramajes */
+#duo{ grid-template-columns:1fr }
+#duo .card{ aspect-ratio:auto; min-height:340px }
+#duo .card::after{ background:linear-gradient(180deg,transparent 22%,rgba(10,26,19,.72) 56%,rgba(10,26,19,.96) 100%) }
+.card .c-desc{ margin-top:8px; padding-right:34px; font-size:.84rem; line-height:1.42; color:var(--ink); text-shadow:0 1px 8px rgba(0,0,0,.6) }
+@media (min-width:700px){ #duo{ grid-template-columns:1fr 1fr } #duo .card{ min-height:400px } }
+.row .size{ grid-column:1; justify-self:start; margin-top:0; padding:0 7px; border:1px solid var(--line); border-radius:99px; font-style:normal; font-size:.6563rem; line-height:1.55; color:var(--mut) }
+.row:has(> .size){ row-gap:1px; padding-block:9px }
+.row:has(> .size) p{ margin-top:2px }
+.row .bod{ grid-column:1; margin-top:4px; font-size:.78rem; font-weight:600; letter-spacing:.02em; color:var(--gold-2) }
+.sub-h .gr{ display:inline-block; vertical-align:middle; margin-left:10px; font:700 .72rem/1 var(--txt); letter-spacing:.08em; text-transform:uppercase; padding:6px 10px 5px; border-radius:99px; background:var(--gold-2); color:#0c1f14; white-space:nowrap }
+.note.upsell{ color:var(--ink); border-color:var(--gold-2); margin-bottom:6px; font-family:var(--txt); text-transform:none; letter-spacing:0 }
+.note.upsell b{ color:var(--gold-2) }
 </style>
 </head>
 <body>
@@ -485,40 +497,39 @@ body.searching .fam{ display:block }
     <div class="sec-h rv"><h2>Para compartir</h2><div class="rule"></div></div>
     <p class="sec-sub rv">Lo que se pide al centro de la mesa. Siempre acompañado de una buena pinta.</p>
     <div class="duo" id="duo"></div>
-    <p class="veg-key"><span class="veg" role="img" aria-label="Vegetariano" title="Vegetariano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10.5 4 5 8.8 5 15c0 1.3.3 2.5.8 3.5L4 20.3 5.4 21.7l1.9-1.9c1 .5 2.1.7 3.3.7C17 20.5 20 14 20 4z"/><path class="n" d="M7.6 18.2c2-4.6 5-7.6 8.6-9.6"/></svg></span> Vegetariano</p>
+    <p class="veg-key"><img class="veg" src="data:image/png;base64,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" alt="Vegetariano" title="Vegetariano"> Vegetariano</p>
     <div class="list" id="fritas"></div>
   </section>
 
   <section class="sec" id="hamburguesas">
     <div class="sec-h rv"><h2>Hamburguesas</h2><div class="rule"></div></div>
     <p class="sec-sub rv">Medallón de 220 g en pan artesanal.</p>
-    <div class="banner rv"><img data-px src="img/hamburguesa.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 36%"><span>Hechas a la parrilla</span></div>
+    <div class="banner rv"><img data-px src="img/hamburguesa.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 36%"></div>
     <div class="list cols2" id="burgers"></div>
-    <p class="note rv" id="burgerNote"></p>
   </section>
 
   <section class="sec" id="entrepanes">
     <div class="sec-h rv"><h2>Entre panes</h2><div class="rule"></div></div>
     <p class="sec-sub rv">Pachatas y lomos, bien cargados, en pan artesanal.</p>
-    <h3 class="sub-h rv">Pachatas</h3>
+    <h3 class="sub-h rv">Pachatas <span class="gr">150 g de carne</span></h3>
     <p class="sec-sub rv" style="margin-top:4px">150 gr de bife de ternera en pan baguette, con todo el sabor.</p>
     <div class="banner rv"><img data-px src="img/pachata.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 34%"><span>40 cm de sabor</span></div>
     <div class="list cols2" id="pachatas"></div>
-    <h3 class="sub-h rv">Lomos</h3>
-    <p class="sec-sub rv" style="margin-top:4px">250 gr de bife de ternera en pan de lomo, bien completo y con todo el sabor.</p>
+    <h3 class="sub-h rv">Lomos <span class="gr">250 g de carne</span></h3>
+    <p class="sec-sub rv" style="margin-top:4px">250 gr de bife de ternera en pan de lomo: más carne que en la pachata, bien completo y con todo el sabor.</p>
     <div class="list cols2" id="lomos"></div>
   </section>
 
   <section class="sec" id="pizzas">
     <div class="sec-h rv"><h2>Pizzas y pizzetas</h2><div class="rule"></div></div>
     <p class="sec-sub rv">Masa artesanal y mozzarella hasta el borde. Elegí el tamaño y los precios cambian solos.</p>
-    <div class="duo" id="pzphotos" style="margin-bottom:14px"></div>
+    <div class="banner rv"><img data-px src="img/pizza_pepperoni.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 55%"><span>Masa artesanal</span></div>
     <div class="seg rv" id="pzseg" role="tablist" aria-label="Tamaño">
       <span class="thumb" id="pzthumb"></span>
       <button role="tab" data-k="pza" class="on">Pizza · 8 porciones</button>
       <button role="tab" data-k="pzta">Pizzeta · 1 persona</button>
     </div>
-    <p class="veg-key"><span class="veg" role="img" aria-label="Vegetariano" title="Vegetariano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10.5 4 5 8.8 5 15c0 1.3.3 2.5.8 3.5L4 20.3 5.4 21.7l1.9-1.9c1 .5 2.1.7 3.3.7C17 20.5 20 14 20 4z"/><path class="n" d="M7.6 18.2c2-4.6 5-7.6 8.6-9.6"/></svg></span> Vegetariano</p>
+    <p class="veg-key"><img class="veg" src="data:image/png;base64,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" alt="Vegetariano" title="Vegetariano"> Vegetariano</p>
     <div class="list cols2" id="pizzas-list"></div>
   </section>
 
@@ -535,7 +546,7 @@ body.searching .fam{ display:block }
 
   <section class="sec" id="vinos">
     <div class="sec-h rv"><h2>Vinos</h2><div class="rule"></div></div>
-    <p class="sec-sub rv">Botella. Pedí la que más te guste para la picada.</p>
+    <p class="sec-sub rv">Botella de vino. Consultá en la barra los varietales disponibles.</p>
     <div class="banner rv" style="height:140px"><img data-px src="img/vinos.jpg" alt="" loading="lazy" decoding="async"><span>Para la picada</span></div>
     <div class="list cols2" id="vinosList"></div>
   </section>
@@ -610,15 +621,15 @@ const BEERS=[
 ];
 
 const COMPARTIR_FOTOS=[
- {n:"Picada Brunder", tag:"Ideal para compartir", img:"picada.jpg", pos:"40% 50%", p:"{{P:Picada Fiambre}}", d:"Salame, queso tybo y jamón cocido (180 g de cada uno), aceitunas, pan de campo, mayonesa casera y barbacoa. Para 2 o 3 personas.", pair:"Una Golden Ale"},
- {n:"Fritas Power", tag:"Nuevo", dark:1, img:"power.jpg", pos:"50% 78%", p:"{{P:Fritas Power}}", d:"Fritas, tiras de lomo, bacon, huevo frito y mayonesa de la casa. Un plato entero para compartir entre dos.", pair:"American IPA"}
+ {n:"Picada Brunder", tag:"Ideal para compartir", showD:1, img:"picada.jpg", pos:"40% 50%", p:"{{P:Picada Fiambre}}", d:"Salame, queso tybo y jamón cocido (180 g de cada uno), aceitunas, pan de campo, mayonesa casera y barbacoa. Para 2 o 3 personas.", pair:"Una Golden Ale"},
+ {n:"Fritas Power", tag:"Nuevo", dark:1, showD:1, img:"power.jpg", pos:"50% 78%", p:"{{P:Fritas Power}}", d:"Papas fritas, tiras de lomo, bacon, huevo frito y mayonesa de la casa. Un plato entero para compartir entre dos.", pair:"American IPA"}
 ];
 const FRITAS=[
- {n:"Fritas Brunder", star:1, feat:1, p:"{{P:Fritas con Cheddar y Panceta}}", d:"Cheddar fundido y panceta ahumada."},
- {n:"Fritas Gratinadas", veg:1, p:"{{P:Fritas Gratinadas con Mozzarella y Verdeo}}", d:"Con mozzarella derretida y verdeo."},
+ {n:"Fritas Brunder", star:1, feat:1, p:"{{P:Fritas con Cheddar y Panceta}}", d:"Papas fritas bañadas en cheddar fundido y panceta ahumada."},
+ {n:"Fritas Gratinadas", veg:1, p:"{{P:Fritas Gratinadas con Mozzarella y Verdeo}}", d:"Papas fritas gratinadas con mozzarella derretida y verdeo."},
  {n:"Fritas Caballo", veg:1, p:"{{P:Fritas Caballo}}", d:"Fritas clásicas con 2 huevos fritos."},
  {n:"Fritas Bravas", veg:1, p:"{{P:Fritas Bravas}}", d:"Fritas clásicas con salsa picante."},
- {n:"Fritas Clásicas", veg:1, p:"{{P:Fritas Clásicas}}", d:"Doradas, crocantes, con mayonesa casera."}
+ {n:"Fritas Clásicas", veg:1, p:"{{P:Fritas Clásicas}}", d:"Papas fritas doradas y crocantes, con mayonesa casera."}
 ];
 
 const BURGERS=[
@@ -656,33 +667,28 @@ const PIZZAS=[
  {n:"Fugazzeta", veg:1, pta:"{{P:Pizzeta Fugazzeta}}", pza:"{{P:Pizza Fugazzeta}}", d:"Cebolla caramelizada y aceitunas sobre mozzarella."},
  {n:"Mozzarella", veg:1, pta:"{{P:Pizzeta Mozzarella}}", pza:"{{P:Pizza Mozzarella}}", d:"Salsa de tomate casera, mozzarella y orégano."}
 ];
-const PIZZA_FOTOS=[
- {n:"Pizza Pepperoni", tag:"Pepperoni", img:"pizza_pepperoni.jpg", pos:"50% 58%", p:"{{P:Pizza Pepperoni}}", d:"Salsa de tomates, mozzarella, rodajas de salame y aceitunas. Pizza de 8 porciones."},
- {n:"Pizza Mozzarella", veg:1, tag:"Mozzarella", img:"pizza_mozza.jpg", pos:"50% 62%", p:"{{P:Pizza Mozzarella}}", d:"Salsa de tomate casera, mozzarella y orégano. Pizza de 8 porciones. Con 2 pintas es la promo más pedida."}
-];
 
 const TRAGOS=[
  {f:"Fernet & aperitivos", items:[
-  {n:"Copón de Fernet", feat:1, sm:"1.000 ml, con hielo y Coca-Cola", p:"{{P:Copon Fernet}}"},
-  {n:"Campari", ml:"500 ml", sm:"Bien frío, amargor intenso", p:"{{P:Campari}}"},
-  {n:"Gancia", ml:"500 ml", sm:"El aperitivo de siempre", p:"{{P:Gancia}}"},
-  {n:"Promo Fernet", sm:"Botella + Coca-Cola 2,5 L + hielo, para toda la mesa", p:"{{P:Promo Fernet}}"}]},
+  {n:"Copón de Fernet", feat:1, ml:"1.000 ml", sm:"Fernet con Coca-Cola y hielo", p:"{{P:Copon Fernet}}"},
+  {n:"Campari", ml:"500 ml", sm:"Campari con jugo de naranja y hielo", p:"{{P:Campari}}"},
+  {n:"Gancia", ml:"500 ml", sm:"Gancia con Sprite y hielo", p:"{{P:Gancia}}"},
+  {n:"Promo Fernet", sm:"Botella de fernet + Coca-Cola 2,5 L + hielo, para toda la mesa", p:"{{P:Promo Fernet}}"}]},
  {f:"Gin", items:[
-  {n:"Gin Tonic Rider", ml:"500 ml", sm:"Gin premium, tónica y toque cítrico", p:"{{P:Gin Tonic Rider}}"},
-  {n:"Gin Merle", ml:"500 ml", sm:"Con tónica helada", p:"{{P:Gin Merle}}"},
-  {n:"dr. lemon", sm:"Botella de 1 litro bien helada", p:"{{P:dr. lemon}}"}]},
+  {n:"Gin Tonic Rider", ml:"500 ml", sm:"Gin Rider con tónica, toque cítrico y hielo", p:"{{P:Gin Tonic Rider}}"},
+  {n:"Gin Merle", ml:"500 ml", sm:"Gin Merle con tónica y hielo", p:"{{P:Gin Merle}}"},
+  {n:"Dr. Lemon", ml:"1 litro", sm:"Botella bien helada, sabor limón", p:"{{P:dr. lemon}}"}]},
  {f:"Ron & Cuba Libre", items:[
-  {n:"Cuba Libre Nacional", sm:"500 ml · Ron, Coca-Cola y hielo", p:"{{P:Cuba Libre Nacional}}"},
-  {n:"Cuba Libre Havana/Bacardí", sm:"500 ml · Versión premium", p:"{{P:Cuba Libre Havana/Bacardi}}"},
-  {n:"Medida de ron", p:"{{P:Medida ron}}"},
-  {n:"Ron Malibu", ml:"500 ml", sm:"Con toque a coco", p:"{{P:Ron Malibu}}"}]},
+  {n:"Cuba Libre Nacional", ml:"500 ml", sm:"Ron nacional con Coca-Cola y hielo", p:"{{P:Cuba Libre Nacional}}"},
+  {n:"Cuba Libre Havana/Bacardí", ml:"500 ml", sm:"Ron Havana o Bacardí con Coca-Cola y hielo", p:"{{P:Cuba Libre Havana/Bacardi}}"},
+  {n:"Medida de ron", sm:"Una medida de ron", p:"{{P:Medida ron}}"},
+  {n:"Ron Malibu", ml:"500 ml", sm:"Ron con sabor a coco", p:"{{P:Ron Malibu}}"}]},
  {f:"Whisky & vodka", items:[
-  {n:"Whisky Old", ml:"500 ml", p:"{{P:Whisky Old}}"},
-  {n:"Whisky Red Label", ml:"500 ml", sm:"En las rocas o solo", p:"{{P:Whisky Red Label}}"},
-  {n:"Vodka Sernova", ml:"500 ml", p:"{{P:Vodka Sernova}}"},
-  {n:"Vodka Smirnoff", ml:"500 ml", p:"{{P:Smirnoff}}"}]}
-];
-const ENVASADAS=[
+  {n:"Whisky Old", ml:"2 oz", sm:"Solo o a las rocas", p:"{{P:Whisky Old}}"},
+  {n:"Johnnie Walker Red Label", ml:"2 oz", sm:"Whisky solo o a las rocas", p:"{{P:Whisky Red Label}}"},
+  {n:"Vodka Sernova", ml:"500 ml", sm:"Vodka Sernova con Sprite y hielo", p:"{{P:Vodka Sernova}}"},
+  {n:"Vodka Smirnoff", ml:"500 ml", sm:"Vodka Smirnoff con Sprite y hielo", p:"{{P:Smirnoff}}"}]}
+];const ENVASADAS=[
  {n:"Andes / Brahma", ml:"970 cc", p:"{{P:Andes/Brahma}}", sm:"Rubia de siempre, bien fría."},
  {n:"Budweiser", ml:"970 cc", p:"{{P:Budweiser}}", sm:"Lager liviana y refrescante."},
  {n:"Quilmes Stout", ml:"970 cc", p:"{{P:Quilmes Stout}}", sm:"Negra, con notas tostadas."},
@@ -690,16 +696,16 @@ const ENVASADAS=[
  {n:"Corona", ml:"710 cc", p:"{{P:Corona}}", sm:"Ligera, ideal bien fría."}
 ];
 const VINOS=[
- {n:"Canciller Blanco", sm:"Vino blanco", p:"{{P:Canciller Blanco}}"},
- {n:"Estancia de Mendoza", sm:"Sabor típico mendocino, equilibrado", p:"{{P:Estancia de Mendoza}}"},
+ {n:"Canciller Blanco", bod:"Canciller · Mendoza", sm:"Blend blanco de Chenin, Torrontés y Chardonnay, con aromas frutados.", p:"{{P:Canciller Blanco}}"},
+ {n:"Estancia Mendoza", bod:"Fecovita · Mendoza", sm:"Línea con Malbec, Cabernet Sauvignon, Chardonnay y cortes de dos cepas.", p:"{{P:Estancia de Mendoza}}"},
  {n:"Reserva de los Andes Blanco", sm:"Vino blanco", p:"{{P:Reserva de los Andes Blanco}}"},
- {n:"Safari", sm:"Cuerpo justo, sabores nuevos", p:"{{P:Safari}}"},
- {n:"Callia", sm:"Un clásico, equilibrado", p:"{{P:Callia}}"},
- {n:"Oveja Black", sm:"Tinto de personalidad marcada", p:"{{P:Oveja Black}}"},
- {n:"Cuatro Monos Locos", sm:"Ideal para una picada", p:"{{P:Cuatro Monos Locos}}"},
- {n:"Cordero con piel de lobo", sm:"Sabor con carácter", p:"{{P:Cordero con piel de lobo}}"},
- {n:"Oveja Black Chenin Dulce", sm:"Blanco dulce", p:"{{P:Oveja Black Chenin Dulce}}"},
- {n:"Alma Mora", sm:"Con cuerpo, ideal para la picada", p:"{{P:Alma Mora}}"}
+ {n:"Safari", bod:"Casa La Primavera · Mendoza", sm:"Malbec fresco y con carácter propio.", p:"{{P:Safari}}"},
+ {n:"Callia", bod:"Bodegas Callia · San Juan", sm:"Línea con Malbec, Syrah, Cabernet Sauvignon, Chardonnay y blends con Syrah.", p:"{{P:Callia}}"},
+ {n:"Oveja Black", bod:"Casa La Primavera · Mendoza", sm:"Malbec con paso por roble: moras, ciruela y taninos redondos.", p:"{{P:Oveja Black}}"},
+ {n:"Cuatro Monos Locos", bod:"Prófugo Wines · Mendoza", sm:"Malbec jugoso, con ciruela, fruta roja y notas florales.", p:"{{P:Cuatro Monos Locos}}"},
+ {n:"Cordero con Piel de Lobo", bod:"Mosquita Muerta Wines · Mendoza", sm:"Tinto frutado y jugoso, con poca madera. Malbec y Cabernet Sauvignon.", p:"{{P:Cordero con piel de lobo}}"},
+ {n:"Oveja Black Chenin Dulce", bod:"Casa La Primavera · Mendoza", sm:"Blanco dulce y fresco, con durazno, pera madura y un toque de miel.", p:"{{P:Oveja Black Chenin Dulce}}"},
+ {n:"Alma Mora", bod:"Finca Las Moras · San Juan", sm:"Fácil de tomar y frutado. Línea con Malbec, Cabernet Sauvignon, Syrah y blancos.", p:"{{P:Alma Mora}}"}
 ];
 const SINALC=[
  {n:"Pepsi 500 ml", sm:"También Pepsi Cero, Mirinda o Paso de los Toros", p:"{{P:Pepsi}}"},
@@ -759,7 +765,7 @@ function countTo(el,to,ms=300){
 const priceHTML=(p,cu)=>`<span class="pr${cu?' cu':''}" data-v="${num(p)}">${esc(p)}</span>`;
 
 /* ═══════════════════════ Construcción ═══════════════════════ */
-const VEG='<span class="veg" role="img" aria-label="Vegetariano" title="Vegetariano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10.5 4 5 8.8 5 15c0 1.3.3 2.5.8 3.5L4 20.3 5.4 21.7l1.9-1.9c1 .5 2.1.7 3.3.7C17 20.5 20 14 20 4z"/><path class="n" d="M7.6 18.2c2-4.6 5-7.6 8.6-9.6"/></svg></span>';
+const VEG='<img class="veg" src="data:image/png;base64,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" alt="Vegetariano" title="Vegetariano">';
 const vegH=it=>it.veg?VEG:'';
 const isPrem=it=>it.tag==='Premium';
 const chipH=it=>it.tag?(isPrem(it)
@@ -769,7 +775,8 @@ const searchKey=it=>esc(norm([it.n,it.d,it.sm,it.tag,it.pair,it.veg?'vegetariano
 
 function rowHTML(it){
   return `<div class="row rv${it.feat?' feat':''}${isPrem(it)?' prem':''}" data-s="${searchKey(it)}">
-    <div class="row-n"><span class="nm">${esc(it.n)}${it.star?'<i class="star">★</i>':''}</span>${vegH(it)}${chipH(it)}${it.ml?`<em class="ml">${esc(it.ml)}</em>`:''}</div>
+    <div class="row-n"><span class="nm">${esc(it.n)}${it.star?'<i class="star">★</i>':''}</span>${vegH(it)}${chipH(it)}</div>
+    ${it.bod?`<span class="bod">${esc(it.bod)}</span>`:''}${it.ml?`<em class="ml size">${esc(it.ml)}</em>`:''}
     ${(it.d||it.sm)?`<p>${esc(it.d||it.sm)}</p>`:''}
     <span class="pr">${esc(it.p)}</span></div>`;
 }
@@ -780,15 +787,15 @@ function cardHTML(it,extra=''){
   return `<button class="card rv${it.wide?' wide':''}${extra}" data-open="${id}" data-s="${searchKey(it)}" aria-label="${esc(it.n)}, ver detalle">
     <img src="img/${it.img}" alt="" loading="lazy" decoding="async" style="object-position:${it.pos||'50% 50%'}">
     ${chipH(it)}
-    <div class="c-body"><h3>${esc(it.n)} ${vegH(it)}</h3>${priceHTML(it.p,1)}</div><span class="plus" aria-hidden="true">+</span></button>`;
+    <div class="c-body"><h3>${esc(it.n)} ${vegH(it)}</h3>${it.showD?`<p class="c-desc">${esc(it.d)}</p>`:''}${priceHTML(it.p,1)}</div><span class="plus" aria-hidden="true">+</span></button>`;
 }
 
 /* Promos */
 $('#carousel').innerHTML=PROMOS.map(it=>`
   <article class="promo${it.feat?' feat':''}" data-s="${searchKey(it)}">
     <img src="img/${it.img}" alt="" loading="lazy" decoding="async" style="object-position:${it.pos}">
-    <div class="p-top"><span class="chip dark">${esc(it.w)}</span>${it.tag?`<span class="chip shine">${esc(it.tag)}</span>`:''}${vegH(it)}</div>
-    <div class="p-body"><h3>${esc(it.n)}</h3><p>${esc(it.d)}</p>
+    <div class="p-top"><span class="chip dark">${esc(it.w)}</span>${it.tag?`<span class="chip shine">${esc(it.tag)}</span>`:''}</div>
+    <div class="p-body"><h3>${esc(it.n)} ${vegH(it)}</h3><p>${esc(it.d)}</p>
       <div class="p-price">${priceHTML(it.p,0)}<span class="was">antes <s>$${esc(it.a)}</s></span></div>
       <span class="save">Ahorrás $${esc(it.s)}</span></div>
   </article>`).join('');
@@ -813,9 +820,9 @@ $('#beers').innerHTML=BEERS.map(it=>{
 $('#duo').innerHTML=COMPARTIR_FOTOS.map(it=>cardHTML(it)).join('');
 fill('#fritas',FRITAS); fill('#burgers',BURGERS); fill('#pachatas',PACHATAS); fill('#lomos',LOMOS);
 fill('#envas',ENVASADAS); fill('#vinosList',VINOS); fill('#sinAlc',SINALC);
-$('#burgerNote').innerHTML='Sumá Fritas Clásicas por <b style="color:var(--gold-2)">$'+'{{P:Fritas Clásicas}}'+'</b> o armá una promo y ahorrá.';
-$('#burgerNote').classList.add('rv'); $('#burgerNote').dataset.s='fritas promo combo';
-$('#pzphotos').innerHTML=PIZZA_FOTOS.map(it=>cardHTML(it)).join('');
+/* Porción de papas (100 g) para sumar. Con el precio vacío no se muestra. */
+const PAPAS_PORCION='1.499';
+if(PAPAS_PORCION) ['#burgers','#pachatas','#lomos'].forEach(s=>$(s).insertAdjacentHTML('afterend',`<p class="note upsell rv" data-s="papas porcion guarnicion">¿Con papas? Sumá una porción por <b>$${PAPAS_PORCION}</b></p>`));
 
 /* Pizzas: el selector cambia qué precio se ve */
 let pzKey='pza';
