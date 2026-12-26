@@ -1,13 +1,13 @@
 {
-  "2 Pintas + Fritas Clasicas": 13199.0,
+  "2 Pintas + Fritas Clasicas": 14099.0,
   "2 Pintas + Pizza Mozzarella": 17899.0,
-  "Mozzarella + Fritas Clasicas": 16999.0,
-  "Brahma + Fritas Clasicas": 12699.0,
+  "Mozzarella + Fritas Clasicas": 17899.0,
+  "Brahma + Fritas Clasicas": 13699.0,
   "Brahma + Pizza Mozzarella": 17499.0,
-  "2 Pachatas Ternera + Fritas Clasicas": 31099.0,
+  "2 Pachatas Ternera + Fritas Clasicas": 31999.0,
   "2 Hamburguesas + Fritas Clasicas": 22899.0,
   "Pinta + Hamburguesa": 12599.0,
-  "2 Pachatas de Cerdo con Fritas": 28699.0,
+  "2 Pachatas de Cerdo con Fritas": 29599.0,
   "Fritas Caballo": 8999.0,
   "Fritas Power": 17999.0,
   "Fritas Bravas": 8999.0,
@@ -104,5 +104,7 @@
   "Porción de Papas": 1499.0,
   "Elementos": 11499.0,
   "Los Arboles": 11499.0,
-  "Finca las Mercedes Blanco": 8999.0
+  "Finca las Mercedes Blanco": 8999.0,
+  "Opcional Genérico": 0.0,
+  "Producto Genérico": 0.0
 }
